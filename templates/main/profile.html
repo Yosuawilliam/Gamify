@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}Profil Saya{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-form-box">
+        <h2 style="margin-bottom: 25px;">Profil Pengguna</h2>
+
+        <div class="profile-info">
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+        </div>
+
+        <hr class="form-divider">
+
+        <h3 class="form-subtitle">Preferensi Rekomendasi</h3>
+        <ul class="profile-preferences">
+            <li><strong>Genre Favorit:</strong> <span>{{ user.genre_preference or 'Belum diatur' }}</span></li>
+            <li><strong>Usia:</strong> <span>{{ user.age_preference or 'Belum diatur' }} tahun</span></li>
+            <li><strong>Gender:</strong> <span>{{ user.gender or 'Belum diatur' }}</span></li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{{ url_for('main.index') }}" class="btn-secondary-outline">Kembali ke Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

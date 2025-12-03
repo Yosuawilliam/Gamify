@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}Hasil untuk "{{ query }}"{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Hasil Pencarian untuk "{{ query }}"</h1>
+
+<div class="product-grid">
+    {% for game in results %}
+    <div class="grid-item">
+        <a href="{{ url_for('main.game_detail', game_id=game.id) }}" class="product-card-link">
+            <div class="product-card">
+                <img src="{{ game.image_url if game.image_url else 'https://via.placeholder.com/300x400?text=No+Image' }}"
+                    alt="{{ game.name }}">
+            </div>
+        </a>
+        <div class="product-info-bottom">
+            <h3><a href="{{ url_for('main.game_detail', game_id=game.id) }}">{{ game.name }}</a></h3>
+            <p class="price">{% if game.price == 0 %}Gratis{% else %}Rp {{ "{:,.0f}".format(game.price) }}{% endif %}
+            </p>
+            <form action="{{ url_for('main.add_to_cart', game_id=game.id) }}" method="post">
+                <button type="submit" class="add-to-cart-btn">Tambah ke Keranjang</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p>Tidak ada game yang cocok dengan pencarian Anda.</p>
+    {% endfor %}
+</div>
+{% endblock %}

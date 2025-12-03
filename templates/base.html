@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Game - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="page-container">
+        <header>
+            <nav class="main-nav">
+                <a href="{{ url_for('main.index') }}" class="logo">Toko Game</a>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('main.index') }}">Home</a></li>
+                    <li><a href="{{ url_for('main.all_games_page') }}">Semua Game</a></li>
+                    {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('main.profile') }}">Profil</a></li>
+                    <li><a href="{{ url_for('main.purchase_history') }}">Riwayat</a></li>
+                    {% endif %}
+                </ul>
+                <div class="nav-actions">
+                    <div class="search-container">
+                        <form action="{{ url_for('main.search') }}" method="post" class="search-form"
+                            id="main-search-form">
+                            {{ search_form.hidden_tag() }}
+                            <div class="search-box">
+                                {{ search_form.query(class="search-input", autocomplete="off", id="search-input") }}
+                                <button type="submit" class="search-button">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                        <div id="search-suggestions" class="search-suggestions-box"></div>
+                    </div>
+                    <a href="{{ url_for('main.cart') }}" class="cart-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
+                        </svg>
+                        <span class="cart-count">{{ session.get('cart', {})|length }}</span>
+                    </a>
+                    <div class="user-auth-links">
+                        {% if session.get('user_id') %}
+                        <a href="{{ url_for('auth.logout') }}" class="btn-secondary-outline">Logout</a>
+                        {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="btn-secondary-outline">Login</a>
+                        <a href="{{ url_for('auth.register') }}" class="btn-primary-outline">Daftar</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <div class="container">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2025 Toko Game.</p>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('search-input');
+            const suggestionsBox = document.getElementById('search-suggestions');
+            const searchForm = document.getElementById('main-search-form');
+            if (searchInput) {
+                searchInput.addEventListener('focus', function () {
+                    fetch("{{ url_for('main.search_suggestions') }}")
+                        .then(response => response.json())
+                        .then(data => {
+                            suggestionsBox.innerHTML = '';
+                            if (data.length > 0) {
+                                const list = document.createElement('ul');
+                                data.forEach(item => {
+                                    const listItem = document.createElement('li');
+                                    listItem.innerHTML = `<span class="suggestion-type">${item.type}</span> <span class="suggestion-value">${item.value}</span>`;
+                                    listItem.addEventListener('click', function () {
+                                        searchInput.value = item.value;
+                                        suggestionsBox.style.display = 'none';
+                                        searchForm.submit();
+                                    });
+                                    list.appendChild(listItem);
+                                });
+                                suggestionsBox.appendChild(list);
+                                suggestionsBox.style.display = 'block';
+                            }
+                        });
+                });
+                document.addEventListener('click', function (event) {
+                    if (!event.target.closest('.search-container')) {
+                        suggestionsBox.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

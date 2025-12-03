@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}Daftar Akun{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-form-box">
+        <h2>Buat Akun Baru</h2>
+        <p>Isi preferensi Anda untuk mendapatkan rekomendasi yang lebih baik.</p>
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-input", placeholder="Masukkan username") }}
+                {% for error in form.username.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-input", placeholder="Masukkan email") }}
+                {% for error in form.email.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-input", placeholder="Buat password") }}
+                {% for error in form.password.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.confirm_password.label(class="form-label") }}
+                {{ form.confirm_password(class="form-input", placeholder="Konfirmasi password") }}
+                {% for error in form.confirm_password.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <hr class="form-divider">
+            <h3 class="form-subtitle">Preferensi Game Anda</h3>
+
+            <div class="form-group">
+                {{ form.genre_preference.label(class="form-label") }}
+                {{ form.genre_preference(class="form-input") }}
+                {% for error in form.genre_preference.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.age_preference.label(class="form-label") }}
+                {{ form.age_preference(class="form-input") }}
+                {% for error in form.age_preference.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.gender.label(class="form-label") }}
+                {{ form.gender(class="form-input") }}
+                {% for error in form.gender.errors %}<span class="form-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary btn-full-width") }}
+            </div>
+        </form>
+        <div class="auth-switch-link">
+            <p>Sudah punya akun? <a href="{{ url_for('auth.login') }}">Login di sini</a>.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

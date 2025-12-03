@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}Riwayat Transaksi{% endblock %}
+
+{% block content %}
+<div class="history-container">
+    <h1 class="section-title">Riwayat Transaksi Anda</h1>
+    {% if purchases %}
+    <div class="purchase-history-list">
+        {% for purchase in purchases %}
+        <div class="purchase-item">
+            <div class="purchase-item-image">
+                <img src="{{ purchase.product.image_url }}" alt="{{ purchase.product.name }}">
+            </div>
+            <div class="purchase-item-details">
+                <span class="purchase-date">{{ purchase.purchase_date.strftime('%d %B %Y') }}</span>
+                <h3 class="purchase-product-name">{{ purchase.product.name }}</h3>
+                <p class="purchase-meta">Jumlah: {{ purchase.quantity }}</p>
+                <p class="purchase-meta">Total Harga: Rp {{ "{:,.0f}".format(purchase.product.price * purchase.quantity)
+                    }}</p>
+            </div>
+            <div class="purchase-item-action">
+                <a href="{{ url_for('main.game_detail', game_id=purchase.product_id) }}"
+                    class="btn btn-secondary-outline">Lihat Game</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 50px 0;">
+        <p>Anda belum memiliki riwayat transaksi.</p>
+        <a href="{{ url_for('main.all_games_page') }}" class="btn btn-primary">Mulai Belanja</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

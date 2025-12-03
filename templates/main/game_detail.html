@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }}{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+    <div class="product-detail-image">
+        <img src="{{ game.image_url if game.image_url else 'https://via.placeholder.com/400x550?text=No+Image' }}"
+            alt="{{ game.name }}">
+    </div>
+    <div class="product-detail-info">
+        <h2>{{ game.name }}</h2>
+        <p class="price">
+            {% if game.price == 0 %}
+            Gratis untuk Dimainkan
+            {% else %}
+            Rp {{ "{:,.0f}".format(game.price) }}
+            {% endif %}
+        </p>
+        <p>{{ game.description }}</p>
+
+        <div class="product-specs">
+            <h4>Spesifikasi Game</h4>
+            <ul>
+                {% if game.genre %}<li><strong>Genre:</strong> <span>{{ game.genre }}</span></li>{% endif %}
+                {% if game.rating %}<li><strong>Rating Usia:</strong> <span>{{ game.rating }}</span></li>{% endif %}
+                {% if game.developer %}<li><strong>Developer:</strong> <span>{{ game.developer }}</span></li>{% endif %}
+                {% if game.release_date %}<li><strong>Tanggal Rilis:</strong> <span>{{ game.release_date.strftime('%d %B
+                        %Y') }}</span></li>{% endif %}
+                <li><strong>Stok Key:</strong> <span>{{ game.stock }}</span></li>
+            </ul>
+        </div>
+
+        <form action="{{ url_for('main.add_to_cart', game_id=game.id) }}" method="post">
+            <button type="submit" class="btn btn-primary add-to-cart-btn">Tambah ke Keranjang</button>
+        </form>
+        <p class="back-link"><a href="{{ url_for('main.all_games_page') }}">Kembali ke Daftar Game</a></p>
+    </div>
+</div>
+{% endblock %}

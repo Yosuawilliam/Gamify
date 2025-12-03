@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}Keranjang Belanja{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h1 class="section-title">Keranjang Belanja Anda</h1>
+    {% if items %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th colspan="2" style="text-align: left;">Game</th>
+                <th>Harga Satuan</th>
+                <th>Jumlah</th>
+                <th style="text-align: right;">Subtotal</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>
+                    <img src="{{ item.game.image_url if item.game.image_url else 'https://via.placeholder.com/100x133?text=No+Image' }}"
+                        alt="{{ item.game.name }}" class="cart-item-image">
+                </td>
+                <td class="cart-item-info">
+                    <strong>{{ item.game.name }}</strong>
+                    <small>Genre: {{ item.game.genre }}</small>
+                </td>
+                <td>{% if item.game.price == 0 %}Gratis{% else %}Rp {{ "{:,.0f}".format(item.game.price) }}{% endif %}
+                </td>
+                <td>
+                    <div class="quantity-control">
+                        <form action="{{ url_for('main.update_cart', game_id=item.game.id) }}" method="post"
+                            class="quantity-form">
+                            <input type="hidden" name="action" value="dec">
+                            <button type="submit" class="quantity-btn">-</button>
+                        </form>
+                        <span class="quantity-text">{{ item.quantity }}</span>
+                        <form action="{{ url_for('main.update_cart', game_id=item.game.id) }}" method="post"
+                            class="quantity-form">
+                            <input type="hidden" name="action" value="inc">
+                            <button type="submit" class="quantity-btn">+</button>
+                        </form>
+                    </div>
+                </td>
+                <td style="text-align: right; font-weight: 600;">{% if item.subtotal == 0 %}Gratis{% else %}Rp {{
+                    "{:,.0f}".format(item.subtotal) }}{% endif %}</td>
+                <td>
+                    <form action="{{ url_for('main.remove_from_cart', game_id=item.game.id) }}" method="post">
+                        <button type="submit" class="remove-btn">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div class="cart-summary">
+        <h3>Total Belanja: <span>Rp {{ "{:,.0f}".format(total) }}</span></h3>
+        <form action="{{ url_for('main.checkout') }}" method="post">
+            <button type="submit" class="btn btn-primary checkout-btn">Lanjutkan ke Checkout</button>
+        </form>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 50px 0;">
+        <p>Keranjang belanja Anda kosong.</p>
+        <a href="{{ url_for('main.all_games_page') }}" class="btn btn-primary">Mulai Belanja</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

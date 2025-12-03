@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}Halaman Utama{% endblock %}
+
+{% block content %}
+{% if hero_game %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">{{ page_title }}</h1>
+        <p class="hero-description">{{ hero_game.description }}</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('main.game_detail', game_id=hero_game.id) }}" class="btn btn-primary">Lihat Detail →</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ hero_game.image_url }}" alt="{{ hero_game.name }}">
+    </div>
+</section>
+{% else %}
+<div class="hero-section" style="text-align: center; padding: 80px 0;">
+    <h1 class="hero-title">SELAMAT DATANG DI TOKO GAME</h1><br>
+    <p class="hero-description">Silakan lihat koleksi kami atau daftar untuk mendapatkan rekomendasi personal.</p>
+</div>
+{% endif %}
+
+{% if popular_games %}
+<section>
+    <h2 class="section-title">GAME POPULER</h2>
+    <div class="product-grid">
+        {% for game in popular_games %}
+        <div class="grid-item">
+            <a href="{{ url_for('main.game_detail', game_id=game.id) }}" class="product-card-link">
+                <div class="product-card"><img
+                        src="{{ game.image_url if game.image_url else 'https://via.placeholder.com/300x400?text=No+Image' }}"
+                        alt="{{ game.name }}"></div>
+            </a>
+            <div class="product-info-bottom">
+                <h3><a href="{{ url_for('main.game_detail', game_id=game.id) }}">{{ game.name }}</a></h3>
+                <p class="price">{% if game.price == 0 %}Gratis{% else %}Rp {{ "{:,.0f}".format(game.price) }}{% endif
+                    %}</p>
+                <form action="{{ url_for('main.add_to_cart', game_id=game.id) }}" method="post"><button type="submit"
+                        class="add-to-cart-btn">Tambah ke Keranjang</button></form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if latest_arrivals %}
+<section>
+    <h2 class="section-title">KOLEKSI TERBARU</h2>
+    <div class="product-grid">
+        {% for game in latest_arrivals %}
+        <div class="grid-item">
+            <a href="{{ url_for('main.game_detail', game_id=game.id) }}" class="product-card-link">
+                <div class="product-card"><img
+                        src="{{ game.image_url if game.image_url else 'https://via.placeholder.com/300x400?text=No+Image' }}"
+                        alt="{{ game.name }}"></div>
+            </a>
+            <div class="product-info-bottom">
+                <h3><a href="{{ url_for('main.game_detail', game_id=game.id) }}">{{ game.name }}</a></h3>
+                <p class="price">{% if game.price == 0 %}Gratis{% else %}Rp {{ "{:,.0f}".format(game.price) }}{% endif
+                    %}</p>
+                <form action="{{ url_for('main.add_to_cart', game_id=game.id) }}" method="post"><button type="submit"
+                        class="add-to-cart-btn">Tambah ke Keranjang</button></form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if page_title == "Rekomendasi Untuk Anda" and current_user %}
+<section class="ontology-explanation-section">
+    <div class="ontology-explanation">
+        <h2 class="section-title" style="text-align:center; border:none; margin-bottom: 20px;">Dasar Rekomendasi (Logika Ontologi)
+        </h2>
+        <ul class="explanation-list">
+            <li>
+                <strong>Preferensi Awal</strong><br>
+                Sistem mencocokkan game dengan<br>Genre: <strong>{{ current_user.genre_preference }}</strong>
+                Rating Usia: <strong>{{ current_user.age_preference }} tahun</strong>
+            </li>
+            {% if keywords_used %}
+            <li>
+                <strong>Minat Saat Ini (Fine-Tuning)</strong><br>
+                Game yang cocok dengan pencarian terakhir Anda mendapat skor bonus berdasarkan frekuensi:
+                <div class="keywords-container">
+                    {% for keyword in keywords_used %}<span class="keyword-badge">{{ keyword }}</span>{% endfor %}
+                </div>
+            </li>
+            {% endif %}
+            {% if popular_devs %}
+            <li>
+                <strong>Rekomendasi Sosial (Tren)</strong><br>
+                Game dari developer yang populer dibeli oleh pengguna dengan selera serupa juga diprioritaskan:
+                <div class="keywords-container">
+                    {% for dev in popular_devs %}<span class="keyword-badge">{{ dev }}</span>{% endfor %}
+                </div>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

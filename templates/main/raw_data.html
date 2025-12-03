@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+{% extends "base.html" %}
+
+{% block title %}Data Mentah Database{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">Data Mentah Database (Game)</h1>
+
+    <h2>Tabel: User (Total: {{ users|length }})</h2>
+    <div class="table-responsive">
+        <table class="raw-data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Genre Pref</th>
+                    <th>Age Pref</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.genre_preference }}</td>
+                    <td>{{ user.age_preference }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">Tidak ada data.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title">Tabel: Game (Total: {{ games|length }})</h2>
+    <div class="table-responsive">
+        <table class="raw-data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Genre</th>
+                    <th>Rating</th>
+                    <th>Developer</th>
+                    <th>Stok</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for game in games %}
+                <tr>
+                    <td>{{ game.id }}</td>
+                    <td>{{ game.name }}</td>
+                    <td>{{ game.genre }}</td>
+                    <td>{{ game.rating }}</td>
+                    <td>{{ game.developer }}</td>
+                    <td>{{ game.stock }}</td>
+                    <td>{{ "{:,.0f}".format(game.price) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">Tidak ada data.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title">Tabel: SearchHistory (Total: {{ searches|length }})</h2>
+    <div class="table-responsive">
+        <table class="raw-data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User ID</th>
+                    <th>Search Term</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for search in searches %}
+                <tr>
+                    <td>{{ search.id }}</td>
+                    <td>{{ search.user_id }}</td>
+                    <td>{{ search.search_term }}</td>
+                    <td>{{ search.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">Tidak ada data.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="section-title">Tabel: PurchaseHistory (Total: {{ purchases|length }})</h2>
+    <div class="table-responsive">
+        <table class="raw-data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User ID</th>
+                    <th>Nama Game</th>
+                    <th>Qty</th>
+                    <th>Tanggal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for purchase in purchases %}
+                <tr>
+                    <td>{{ purchase.id }}</td>
+                    <td>{{ purchase.user_id }}</td>
+                    <td>{{ purchase.product.name if purchase.product else '(Game Dihapus)' }}</td>
+                    <td>{{ purchase.quantity }}</td>
+                    <td>{{ purchase.purchase_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">Tidak ada data.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
